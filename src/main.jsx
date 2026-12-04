@@ -8,12 +8,12 @@ import './styles.css'
 import { supabase } from './supabase'
 
 const products = [
-  { id: 1, name: 'Form Lounge Chair', category: 'Furniture', price: 890, image: 'https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?auto=format&fit=crop&w=900&q=85', color: '#d5c6b4', badge: 'Bestseller' },
-  { id: 2, name: 'Contour Side Table', category: 'Furniture', price: 420, image: 'https://images.unsplash.com/photo-1532372320572-cda25653a26d?auto=format&fit=crop&w=900&q=85', color: '#9e9a90' },
-  { id: 3, name: 'Atelier Desk Lamp', category: 'Lighting', price: 260, image: 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=900&q=85', color: '#c1a269', badge: 'New' },
-  { id: 4, name: 'Meridian Sofa', category: 'Furniture', price: 2480, image: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=900&q=85', color: '#78907a' },
-  { id: 5, name: 'Arc Floor Lamp', category: 'Lighting', price: 540, image: 'https://images.unsplash.com/photo-1540932239986-30128078f3c5?auto=format&fit=crop&w=900&q=85', color: '#a89b88' },
-  { id: 6, name: 'Sculpt Vase', category: 'Objects', price: 185, image: 'https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=900&q=85', color: '#c7c1b5' },
+  { id: 1, name: 'Form Lounge Chair', category: 'Furniture', price: 115700, currency: 'KSh', image: 'https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?auto=format&fit=crop&w=900&q=85', color: '#d5c6b4', badge: 'Bestseller' },
+  { id: 2, name: 'Contour Side Table', category: 'Furniture', price: 54600, currency: 'KSh', image: 'https://images.unsplash.com/photo-1532372320572-cda25653a26d?auto=format&fit=crop&w=900&q=85', color: '#9e9a90' },
+  { id: 3, name: 'Atelier Desk Lamp', category: 'Lighting', price: 33800, currency: 'KSh', image: 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=900&q=85', color: '#c1a269', badge: 'New' },
+  { id: 4, name: 'Meridian Sofa', category: 'Furniture', price: 322400, currency: 'KSh', image: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=900&q=85', color: '#78907a' },
+  { id: 5, name: 'Arc Floor Lamp', category: 'Lighting', price: 70200, currency: 'KSh', image: 'https://images.unsplash.com/photo-1540932239986-30128078f3c5?auto=format&fit=crop&w=900&q=85', color: '#a89b88' },
+  { id: 6, name: 'Sculpt Vase', category: 'Objects', price: 24050, currency: 'KSh', image: 'https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=900&q=85', color: '#c7c1b5' },
   { id: 59, name: 'Oval Fluted Pedestal Dining Set', category: 'Furniture', furnitureType: 'Dining', price: 95000, currency: 'KSh', image: 'https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=900&q=85', color: '#d7d0c4', badge: 'Dining', variants: ['6-Seater'] },
   { id: 60, name: 'Keenu L-Shape Sectional Sofa', category: 'Furniture', furnitureType: 'Sofa', price: 125000, currency: 'KSh', image: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=900&q=85', color: '#d5d1c8', badge: 'Sectional', variants: ['5-Seater', '6-Seater'] },
   { id: 61, name: 'Bison Three-Piece Living Set', category: 'Furniture', furnitureType: 'Living Room', price: 98000, currency: 'KSh', image: 'https://images.unsplash.com/photo-1550254478-ead40cc54513?auto=format&fit=crop&w=900&q=85', color: '#d0ccc2', variants: ['3-Seater + Chairs'] },
@@ -75,12 +75,12 @@ const products = [
   { id: 56, name: 'Obsidian Handwoven Viondo Bag', category: 'Clothing', clothingType: 'Accessories', price: 5000, priceLabel: 'KSh 5,000+', currency: 'KSh', image: 'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&q=85', color: '#b8aa96', badge: 'Handwoven', variants: ['Standard'] },
   { id: 57, name: 'Ohana Swimwear', category: 'Clothing', clothingType: 'Swimwear', price: 2500, priceLabel: 'KSh 2,500+', currency: 'KSh', image: 'https://images.unsplash.com/photo-1566206091558-7f218b696731?auto=format&fit=crop&w=900&q=85', color: '#b7c8c2', badge: 'Ohana', variants: ['XS', 'S', 'M', 'L', 'XL'] },
   { id: 58, name: 'Rynah by Rynah Custom Wedding Gown', category: 'Clothing', clothingType: 'Bridal', price: 60000, priceLabel: 'KSh 60,000+', currency: 'KSh', image: 'https://images.unsplash.com/photo-1594552072238-b8a33785b261?auto=format&fit=crop&w=900&q=85', color: '#dedbd1', badge: 'Custom', variants: ['Made to measure'] },
-  { id: 13, name: 'The Art of Simple Living', category: 'Books', price: 32, image: 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=900&q=85', color: '#d9d0c0', variants: ['Hardcover', 'Paperback'] },
-  { id: 14, name: 'A Field Guide to Form', category: 'Books', price: 38, image: 'https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=900&q=85', color: '#d6d3ca', variants: ['Hardcover', 'Paperback'] },
-  { id: 15, name: 'Collected Essays, Vol. 01', category: 'Books', price: 26, image: 'https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=900&q=85', color: '#c8c1b5', variants: ['Hardcover', 'Paperback'] },
-  { id: 16, name: 'No. 01 — Cedar & Fig', category: 'Perfume', price: 128, variantPrices: { '50 ml': 128, '100 ml': 178 }, image: 'https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=900&q=85', color: '#dfd6c6', badge: 'New', variants: ['50 ml', '100 ml'] },
-  { id: 17, name: 'No. 04 — After Rain', category: 'Perfume', price: 128, variantPrices: { '50 ml': 128, '100 ml': 178 }, image: 'https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=900&q=85', color: '#d4ddd4', variants: ['50 ml', '100 ml'] },
-  { id: 18, name: 'No. 07 — Soft Amber', category: 'Perfume', price: 138, variantPrices: { '50 ml': 138, '100 ml': 188 }, image: 'https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=900&q=85', color: '#decfb8', variants: ['50 ml', '100 ml'] },
+  { id: 13, name: 'The Art of Simple Living', category: 'Books', price: 4160, currency: 'KSh', image: 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=900&q=85', color: '#d9d0c0', variants: ['Hardcover', 'Paperback'] },
+  { id: 14, name: 'A Field Guide to Form', category: 'Books', price: 4940, currency: 'KSh', image: 'https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=900&q=85', color: '#d6d3ca', variants: ['Hardcover', 'Paperback'] },
+  { id: 15, name: 'Collected Essays, Vol. 01', category: 'Books', price: 3380, currency: 'KSh', image: 'https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=900&q=85', color: '#c8c1b5', variants: ['Hardcover', 'Paperback'] },
+  { id: 16, name: 'No. 01 — Cedar & Fig', category: 'Perfume', price: 16640, currency: 'KSh', variantPrices: { '50 ml': 16640, '100 ml': 23140 }, image: 'https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=900&q=85', color: '#dfd6c6', badge: 'New', variants: ['50 ml', '100 ml'] },
+  { id: 17, name: 'No. 04 — After Rain', category: 'Perfume', price: 16640, currency: 'KSh', variantPrices: { '50 ml': 16640, '100 ml': 23140 }, image: 'https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=900&q=85', color: '#d4ddd4', variants: ['50 ml', '100 ml'] },
+  { id: 18, name: 'No. 07 — Soft Amber', category: 'Perfume', price: 17940, currency: 'KSh', variantPrices: { '50 ml': 17940, '100 ml': 24440 }, image: 'https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=900&q=85', color: '#decfb8', variants: ['50 ml', '100 ml'] },
 ]
 
 const departments = [
@@ -90,17 +90,13 @@ const departments = [
   { name: 'Perfume', description: 'Scent for your own pace', image: 'https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=800&q=85' },
 ]
 
-function formatPrice(product, price) {
-  if (product.currency === 'KSh') return `KSh ${price.toLocaleString()}`
-  return `$${price.toLocaleString()}`
+function formatPrice(price) {
+  return `KSh ${price.toLocaleString()}`
 }
 
 function formatCartSubtotal(items) {
-  const kshSubtotal = items.filter((item) => item.currency === 'KSh').reduce((sum, item) => sum + item.price * item.qty, 0)
-  const dollarSubtotal = items.filter((item) => item.currency !== 'KSh').reduce((sum, item) => sum + item.price * item.qty, 0)
-  if (kshSubtotal && dollarSubtotal) return `KSh ${kshSubtotal.toLocaleString()} · $${dollarSubtotal.toLocaleString()}`
-  if (kshSubtotal) return `KSh ${kshSubtotal.toLocaleString()}`
-  return `$${dollarSubtotal.toLocaleString()}`
+  const subtotal = items.reduce((sum, item) => sum + item.price * item.qty, 0)
+  return `KSh ${subtotal.toLocaleString()}`
 }
 
 const companySections = {
@@ -343,7 +339,7 @@ export function App() {
 
   return (
     <>
-      <div className="announcement">Complimentary delivery on orders over $150</div>
+      <div className="announcement">Complimentary delivery on orders over KSh 19,500</div>
       <header>
         <button className="icon-button menu-button" onClick={() => setMenuOpen(true)} aria-label="Open menu"><Menu /></button>
         <nav className="desktop-nav" aria-label="Main navigation">
@@ -453,7 +449,7 @@ export function App() {
                       </label>
                     )}
                   </div>
-                  <strong>{product.priceLabel || formatPrice(product, product.variantPrices?.[selectedVariants[product.id] || product.variants?.[0]] ?? product.price)}</strong>
+                  <strong>{product.priceLabel || formatPrice(product.variantPrices?.[selectedVariants[product.id] || product.variants?.[0]] ?? product.price)}</strong>
                 </div>
               </article>
             ))}
@@ -565,7 +561,7 @@ export function App() {
                   <img src={item.image} alt={item.name} />
                   <div className="cart-item-copy">
                     <div><h3>{item.name}</h3><button onClick={() => setCart((items) => items.filter((p) => p.cartKey !== item.cartKey))}><Trash2 size={15} /></button></div>
-                    <p>{formatPrice(item, item.price)}</p>
+                    <p>{formatPrice(item.price)}</p>
                     {item.variant && <p className="cart-variant">{item.category === 'Books' ? 'Format' : 'Size'}: {item.variant}</p>}
                     <div className="qty">
                       <button onClick={() => changeQty(item.cartKey, -1)}><Minus size={13} /></button>
@@ -674,7 +670,7 @@ export function App() {
               <button onClick={() => setCheckoutOpen(false)} aria-label="Close checkout" disabled={checkoutBusy}><X /></button>
             </div>
             <div className="checkout-items">
-              {cart.map((item) => <p key={item.cartKey}><span>{item.qty} × {item.name}{item.variant ? ` · ${item.variant}` : ''}</span><strong>{formatPrice(item, item.price * item.qty)}</strong></p>)}
+              {cart.map((item) => <p key={item.cartKey}><span>{item.qty} × {item.name}{item.variant ? ` · ${item.variant}` : ''}</span><strong>{formatPrice(item.price * item.qty)}</strong></p>)}
               <p className="checkout-total"><span>Total</span><strong>{formatCartSubtotal(cart)}</strong></p>
             </div>
             <form className="account-form" onSubmit={submitCheckout}>
